@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Bygone Lashes — Find Your Lash Map</title>
+<meta name="description" content="Upload a photo, get your perfect lash map, and place your order — by Bygone Lashes."/>
+<meta property="og:title" content="Bygone Lashes — Find Your Lash Map"/>
+<meta property="og:description" content="AI reads your eye shape and builds your perfect lash map. Order yours today."/>
+<meta property="og:url" content="https://bygonelashes.co"/>
+<link rel="canonical" href="https://bygonelashes.co"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --noir:#0e0a0f;--deep:#1c1020;--plum:#2e1a3a;
+  --rose:#c9a4b8;--blush:#f5eff2;--cream:#fdfaf8;
+  --gold:#b8975a;--muted:#8a7a8a;--border:#e8dde5;
+  --s:#C4B0D8;--m:#9b87c4;--xl:#2e1a3a;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--noir);min-height:100vh}
+.screen{display:none;flex-direction:column;min-height:100vh}
+.screen.active{display:flex}
+.page-header{padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:var(--cream)}
+.page-wm{font-family:'Cormorant Garamond',serif;font-weight:300;letter-spacing:.18em;font-size:13px;text-transform:uppercase}
+.back-btn{background:none;border:0.5px solid var(--border);border-radius:2px;padding:6px 14px;font-family:inherit;font-size:11px;cursor:pointer;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+
+/* HOME */
+.home-hero{background:var(--noir);position:relative;overflow:hidden;min-height:72vh;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 60%,#3d1a4a 0%,transparent 55%),radial-gradient(ellipse at 85% 25%,#1a0f2a 0%,transparent 50%),radial-gradient(ellipse at 60% 80%,#2a0f20 0%,transparent 45%)}
+.hero-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.07}
+.hero-art svg{width:280px}
+.hero-content{position:relative;padding:2rem 1.5rem 2.5rem;z-index:1}
+.hero-tag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:500}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:300;color:#fff;line-height:1.05;margin-bottom:.5rem}
+.hero-title em{font-style:italic;color:var(--rose)}
+.hero-sub{font-size:13px;color:#9a8aaa;line-height:1.7;margin-bottom:2rem;max-width:280px}
+.btn-hero{display:block;width:100%;padding:15px;background:var(--gold);color:var(--noir);border:none;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.btn-ghost{display:block;width:100%;padding:14px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:2px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;letter-spacing:.06em}
+.home-strip{background:var(--plum);padding:.75rem 1.5rem;display:flex;justify-content:center;gap:2rem}
+.strip-item{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--rose);opacity:.8}
+.home-features{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border)}
+.feat{background:var(--cream);padding:1.25rem .5rem;text-align:center}
+.feat-icon{font-size:18px;margin-bottom:8px;display:block;color:var(--plum);opacity:.7}
+.feat-title{font-size:10px;font-weight:500;margin-bottom:3px;color:var(--noir)}
+.feat-sub{font-size:9px;color:var(--muted);line-height:1.4}
+.home-footer{padding:1.25rem 1.5rem;text-align:center;border-top:1px solid var(--border)}
+.footer-wm{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:300;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.footer-sub{font-size:10px;color:var(--muted);opacity:.7}
+
+/* UPLOAD */
+.upload-body{padding:1.5rem;flex:1}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin-bottom:4px;line-height:1.2}
+.section-title em{font-style:italic}
+.hint{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:1.5rem}
+.drop-zone{border:1px solid var(--border);border-radius:4px;padding:3rem 1rem;text-align:center;cursor:pointer;background:#faf6f8}
+.drop-icon{font-size:36px;display:block;margin-bottom:12px;opacity:.35;color:var(--plum)}
+.drop-label{font-size:13px;font-weight:500;margin-bottom:4px}
+.drop-sub{font-size:11px;color:var(--muted)}
+.preview-img{width:100%;border-radius:4px;max-height:300px;object-fit:cover;display:block;margin-bottom:12px}
+.btn{display:block;width:100%;padding:14px;border-radius:2px;font-family:inherit;font-size:13px;cursor:pointer;margin-bottom:8px;letter-spacing:.06em;text-transform:uppercase;border:none;text-align:center}
+.btn-gold{background:var(--gold);color:var(--noir);font-weight:500}
+.btn-dark{background:var(--noir);color:#fff;font-weight:500}
+.btn-outline{background:transparent;color:var(--noir);border:1px solid var(--border) !important}
+.err{font-size:12px;color:#c0405a;margin-top:8px;padding:10px 12px;background:#fff0f3;border-radius:4px}
+
+/* ANALYZING */
+.analyzing{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center}
+.spinner{width:48px;height:48px;position:relative;margin:0 auto 1.5rem}
+.spinner::before{content:'';position:absolute;inset:0;border:1.5px solid var(--border);border-radius:50%}
+.spinner::after{content:'';position:absolute;inset:0;border:1.5px solid transparent;border-top-color:var(--gold);border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.analyzing h2{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin-bottom:6px}
+.analyzing p{font-size:12px;color:var(--muted);letter-spacing:.05em}
+
+/* RESULTS */
+.results-header{background:var(--noir);padding:1.5rem;display:flex;justify-content:space-between;align-items:flex-start}
+.rh-brand{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.rh-title{font-family:'Cormorant Garamond',serif;font-size:32px;color:#fff;font-weight:300;line-height:1.05;margin-bottom:10px}
+.rh-title em{font-style:italic;color:var(--rose)}
+.style-pill{display:inline-block;font-size:10px;padding:4px 12px;border-radius:20px;background:rgba(184,151,90,.2);color:var(--gold);letter-spacing:.06em;font-weight:500;border:1px solid rgba(184,151,90,.3);margin-right:6px}
+.eye-pill{display:inline-block;font-size:10px;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.1);color:#c4b0d0;letter-spacing:.04em}
+.redo-btn{background:rgba(255,255,255,.08);border:0.5px solid rgba(255,255,255,.2);border-radius:2px;padding:7px 14px;font-family:inherit;font-size:10px;cursor:pointer;color:#fff;white-space:nowrap;margin-left:12px;letter-spacing:.06em;text-transform:uppercase}
+.results-body{padding:1.25rem;flex:1}
+.card{background:#fff;border:1px solid var(--border);border-radius:4px;padding:1rem 1.25rem;margin-bottom:10px}
+.card-label{font-size:9px;font-weight:500;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.style-desc{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--muted);line-height:1.7;margin-bottom:10px}
+.tip-bar{background:var(--blush);border-left:2px solid var(--rose);padding:10px 14px}
+.tip-bar p{font-size:12px;color:var(--plum);line-height:1.6}
+.zone-row{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}
+.zone-row:last-child{border-bottom:none;padding-bottom:0}
+.zone-name{font-size:13px;font-weight:500;margin-bottom:2px}
+.zone-note{font-size:11px;color:var(--muted);line-height:1.4;max-width:200px}
+.sz{display:inline-block;font-size:10px;padding:3px 9px;font-weight:500;margin-bottom:3px;letter-spacing:.06em;border-radius:2px}
+.sz-s{background:#f0ecfc;color:#5a4a8a}
+.sz-m{background:#e0d8f5;color:#2e1a3a}
+.sz-xl{background:var(--noir);color:#fff}
+.zone-mm{font-size:11px;color:var(--muted);text-align:right}
+.buy-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.buy-row:last-child{border-bottom:none}
+.chk{width:18px;height:18px;border-radius:50%;background:#f0faf5;border:1px solid #aadfc4;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:9px;color:#1a7a4a}
+.order-banner{background:var(--plum);padding:1.25rem 1.5rem;margin-bottom:10px;border-radius:4px;text-align:center}
+.order-banner p{font-size:12px;color:var(--rose);margin-bottom:10px;line-height:1.6}
+.actions{padding:0 1.25rem 2rem}
+.results-footer{padding:1rem 1.5rem;text-align:center;border-top:1px solid var(--border)}
+.results-footer p{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+/* ORDER */
+.order-body{padding:1.5rem;flex:1}
+.order-summary{background:var(--noir);border-radius:4px;padding:1rem 1.25rem;margin-bottom:1.25rem}
+.os-tag{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.os-style{font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;font-weight:300;font-style:italic;margin-bottom:4px}
+.os-specs{font-size:11px;color:#9a8aaa;line-height:1.7}
+.form-group{margin-bottom:1rem}
+.form-label{display:block;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.form-input{display:block;width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:2px;font-family:inherit;font-size:13px;color:var(--noir);background:#fff;outline:none;transition:border .2s}
+.form-input:focus{border-color:var(--plum)}
+.form-select{display:block;width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:2px;font-family:inherit;font-size:13px;color:var(--noir);background:#fff;outline:none;appearance:none;cursor:pointer}
+.privacy{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:1.25rem;padding:10px 12px;background:var(--blush);border-radius:4px}
+
+/* CONFIRMATION */
+.confirm-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem 1.5rem;text-align:center}
+.confirm-icon{font-size:40px;margin-bottom:1.25rem;color:var(--gold)}
+.confirm-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;margin-bottom:8px;line-height:1.1}
+.confirm-title em{font-style:italic;color:var(--rose)}
+.confirm-sub{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:2rem;max-width:280px}
+.confirm-card{background:#fff;border:1px solid var(--border);border-radius:4px;padding:1rem 1.25rem;width:100%;margin-bottom:1.5rem;text-align:left}
+.cc-row{display:flex;justify-content:space-between;padding:6px 0;font-size:12px;border-bottom:1px solid var(--border)}
+.cc-row:last-child{border-bottom:none}
+.cc-key{color:var(--muted)}
+.cc-val{font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div class="screen active" id="homeScreen">
+  <div class="home-hero">
+    <div class="hero-bg"></div>
+    <div class="hero-art">
+      <svg viewBox="0 0 200 120" fill="none">
+        <path d="M10 100 Q60 20 100 15 Q140 20 190 100" stroke="white" stroke-width="1.5" opacity=".6"/>
+        <line x1="30" y1="96" x2="22" y2="62" stroke="white" stroke-width="1" stroke-linecap="round"/>
+        <line x1="52" y1="78" x2="48" y2="42" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="72" y1="60" x2="71" y2="22" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="90" y1="52" x2="91" y2="12" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="100" y1="50" x2="101" y2="8" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="110" y1="52" x2="112" y2="10" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="128" y1="58" x2="131" y2="18" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="148" y1="70" x2="153" y2="34" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="168" y1="85" x2="175" y2="52" stroke="white" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <p class="hero-tag">bygonelashes.co</p>
+      <h1 class="hero-title">Your perfect<br>lash look,<br><em>found.</em></h1>
+      <p class="hero-sub">Upload a photo of your eyes. AI finds your best lash style and builds your custom map. Then we make them for you.</p>
+      <button class="btn-hero" onclick="show('uploadScreen')">Get my lash map</button>
+      <button class="btn-ghost" onclick="shareApp()">Share with a friend</button>
+    </div>
+  </div>
+  <div class="home-strip">
+    <span class="strip-item">AI-powered</span>
+    <span class="strip-item">Custom made</span>
+    <span class="strip-item">No sign-up</span>
+  </div>
+  <div class="home-features">
+    <div class="feat"><span class="feat-icon">◎</span><div class="feat-title">Eye scan</div><div class="feat-sub">AI reads your shape</div></div>
+    <div class="feat"><span class="feat-icon">✦</span><div class="feat-title">Best style</div><div class="feat-sub">Recommended for you</div></div>
+    <div class="feat"><span class="feat-icon">◈</span><div class="feat-title">Custom map</div><div class="feat-sub">Zone-by-zone guide</div></div>
+    <div class="feat"><span class="feat-icon">↗</span><div class="feat-title">We make it</div><div class="feat-sub">Order &amp; we deliver</div></div>
+  </div>
+  <div class="home-footer">
+    <p class="footer-wm">Bygone Lashes</p>
+    <p class="footer-sub">bygonelashes.co · Your photos are never stored</p>
+  </div>
+</div>
+
+<!-- UPLOAD -->
+<div class="screen" id="uploadScreen">
+  <div class="page-header">
+    <span class="page-wm">Bygone Lashes</span>
+    <button class="back-btn" onclick="show('homeScreen')">← Back</button>
+  </div>
+  <div class="upload-body">
+    <h2 class="section-title">Upload your<br><em>photo</em></h2>
+    <p class="hint">Face forward, natural lighting, eyes open naturally. No makeup ideal but not required. Your photo is never saved or stored.</p>
+    <div id="dropZone" class="drop-zone" onclick="document.getElementById('fileInput').click()">
+      <span class="drop-icon">◉</span>
+      <p class="drop-label">Tap to upload</p>
+      <p class="drop-sub">JPG, PNG, HEIC supported</p>
+    </div>
+    <img id="previewImg" class="preview-img" style="display:none" alt=""/>
+    <input type="file" id="fileInput" accept="image/*" capture="user" style="display:none" onchange="handleFile(event)"/>
+    <button class="btn btn-outline" id="retakeBtn" style="display:none" onclick="retake()">Retake photo</button>
+    <button class="btn btn-gold" id="analyzeBtn" style="display:none" onclick="analyze()">Analyze my eyes →</button>
+    <div id="errMsg" style="display:none" class="err"></div>
+  </div>
+</div>
+
+<!-- ANALYZING -->
+<div class="screen" id="analyzingScreen">
+  <div class="page-header"><span class="page-wm">Bygone Lashes</span></div>
+  <div class="analyzing">
+    <div class="spinner"></div>
+    <h2>Reading your eye shape…</h2>
+    <p>Finding your best lash style</p>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="screen" id="resultsScreen">
+  <div class="results-header">
+    <div style="flex:1">
+      <p class="rh-brand">Bygone Lashes</p>
+      <p class="rh-title">Your<br><em>lash map</em></p>
+      <span class="style-pill" id="styleBadge"></span>
+      <span class="eye-pill" id="eyeBadge"></span>
+    </div>
+    <button class="redo-btn" onclick="show('uploadScreen')">← Redo</button>
+  </div>
+  <div class="results-body">
+    <div class="card">
+      <p class="card-label">Your recommended style</p>
+      <svg id="mapSvg" style="display:block;width:100%" viewBox="0 0 340 160"></svg>
+    </div>
+    <div class="card">
+      <p class="card-label">Why this style works for you</p>
+      <p class="style-desc" id="styleDesc"></p>
+      <div class="tip-bar"><p id="tipText"></p></div>
+    </div>
+    <div class="card">
+      <p class="card-label">Zone-by-zone guide</p>
+      <div id="zonesContainer"></div>
+    </div>
+    <div class="card">
+      <p class="card-label">Cluster specs</p>
+      <div id="buyContainer"></div>
+      <p style="font-size:11px;color:var(--muted);margin-top:10px" id="buyNote"></p>
+    </div>
+  </div>
+  <div class="actions">
+    <div class="order-banner">
+      <p>Love your map? We'll hand-make your custom clusters — just place your order below.</p>
+      <button class="btn btn-gold" style="margin-bottom:0" onclick="show('orderScreen')">Order my lashes →</button>
+    </div>
+    <button class="btn btn-dark" onclick="saveTxt()">Save my lash map</button>
+    <button class="btn btn-outline" onclick="shareApp()">Share Bygone Lashes</button>
+    <button class="btn btn-outline" onclick="show('uploadScreen')">Start over</button>
+  </div>
+  <div class="results-footer"><p>bygonelashes.co · Your photos are never stored</p></div>
+</div>
+
+<!-- ORDER -->
+<div class="screen" id="orderScreen">
+  <div class="page-header">
+    <span class="page-wm">Bygone Lashes</span>
+    <button class="back-btn" onclick="show('resultsScreen')">← Back</button>
+  </div>
+  <div class="order-body">
+    <h2 class="section-title">Place your<br><em>order</em></h2>
+    <p class="hint" style="margin-bottom:1.25rem">We'll make your custom lash clusters based on your map and get in touch to arrange delivery or pickup.</p>
+    <div class="order-summary">
+      <p class="os-tag">Your lash map</p>
+      <p class="os-style" id="orderStyleName"></p>
+      <p class="os-specs" id="orderSpecs"></p>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="custName">Full name</label>
+      <input class="form-input" type="text" id="custName" placeholder="Your name"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="custEmail">Email address</label>
+      <input class="form-input" type="email" id="custEmail" placeholder="your@email.com"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="custPhone">Phone number</label>
+      <input class="form-input" type="tel" id="custPhone" placeholder="+1 (555) 000-0000"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="custPref">Delivery or pickup?</label>
+      <select class="form-select" id="custPref">
+        <option value="">Select preference</option>
+        <option value="Pickup">Pickup</option>
+        <option value="Delivery">Delivery</option>
+      </select>
+    </div>
+    <p class="privacy">Your info is sent directly to Bygone Lashes to fulfill your order. We don't store or share your details.</p>
+    <button class="btn btn-gold" onclick="submitOrder()">Send my order →</button>
+    <div id="orderErr" style="display:none" class="err"></div>
+  </div>
+</div>
+
+<!-- CONFIRMATION -->
+<div class="screen" id="confirmScreen">
+  <div class="page-header"><span class="page-wm">Bygone Lashes</span></div>
+  <div class="confirm-body">
+    <div class="confirm-icon">✦</div>
+    <h2 class="confirm-title">Order<br><em>received!</em></h2>
+    <p class="confirm-sub">Your custom lash map has been sent to Bygone Lashes. We'll be in touch soon to arrange the rest.</p>
+    <div class="confirm-card" id="confirmDetail"></div>
+    <button class="btn btn-gold" onclick="shareApp()" style="width:100%">Share with a friend</button>
+    <button class="btn btn-outline" onclick="show('homeScreen')" style="width:100%;margin-top:8px">Back to home</button>
+  </div>
+</div>
+
+<script>
+const ANTHROPIC_API_KEY = '';
+const OWNER_EMAIL = 'cesiaportillo94@gmail.com';
+
+let photoData = null, photoType = 'image/jpeg', results = null;
+
+const CLUSTERS = [
+  {z:'inner',x:28,y:96,tx:22,ty:82},{z:'inner',x:36,y:91,tx:32,ty:76},{z:'inner',x:46,y:84,tx:43,ty:68},
+  {z:'inner_mid',x:62,y:74,tx:60,ty:55},{z:'inner_mid',x:80,y:65,tx:80,ty:46},{z:'inner_mid',x:100,y:59,tx:101,ty:39},{z:'inner_mid',x:118,y:55,tx:120,ty:34},
+  {z:'center',x:140,y:52,tx:142,ty:28},{z:'center',x:158,y:50,tx:161,ty:25},{z:'center',x:170,y:49,tx:173,ty:24},{z:'center',x:182,y:49,tx:185,ty:24},{z:'center',x:194,y:50,tx:197,ty:25},{z:'center',x:206,y:52,tx:210,ty:27},
+  {z:'outer_mid',x:222,y:57,tx:228,ty:36},{z:'outer_mid',x:238,y:64,tx:245,ty:44},{z:'outer_mid',x:252,y:72,tx:260,ty:54},{z:'outer_mid',x:264,y:80,tx:273,ty:63},
+  {z:'outer',x:276,y:88,tx:286,ty:73},{z:'outer',x:288,y:94,tx:299,ty:81},{z:'outer',x:300,y:98,tx:311,ty:87}
+];
+const ZC={inner:'#C4B0D8',inner_mid:'#9b87c4',center:'#2e1a3a',outer_mid:'#9b87c4',outer:'#C4B0D8'};
+const ZW={inner:1.4,inner_mid:1.8,center:2.4,outer_mid:1.8,outer:1.4};
+const mmToPx = mm => 8 + (mm-8)*3.5;
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function handleFile(e){
+  const f=e.target.files[0]; if(!f) return;
+  photoType=f.type||'image/jpeg';
+  const r=new FileReader();
+  r.onload=ev=>{
+    const src=ev.target.result;
+    photoData=src.split(',')[1];
+    document.getElementById('previewImg').src=src;
+    document.getElementById('previewImg').style.display='block';
+    document.getElementById('dropZone').style.display='none';
+    document.getElementById('retakeBtn').style.display='block';
+    document.getElementById('analyzeBtn').style.display='block';
+  };
+  r.readAsDataURL(f);
+}
+
+function retake(){
+  photoData=null;
+  document.getElementById('previewImg').style.display='none';
+  document.getElementById('dropZone').style.display='block';
+  document.getElementById('retakeBtn').style.display='none';
+  document.getElementById('analyzeBtn').style.display='none';
+  document.getElementById('fileInput').value='';
+}
+
+async function analyze(){
+  show('analyzingScreen');
+  document.getElementById('errMsg').style.display='none';
+  try{
+    const headers={'Content-Type':'application/json'};
+    if(ANTHROPIC_API_KEY) headers['x-api-key']=ANTHROPIC_API_KEY;
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers,
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:1200,
+        messages:[{role:'user',content:[
+          {type:'image',source:{type:'base64',media_type:photoType,data:photoData}},
+          {type:'text',text:`You are an expert lash artist. Analyze this eye photo carefully and recommend the BEST lash style for this person's specific eye shape — choose whichever style genuinely suits them best from: Doe-eye, Cat-eye, Fox/Lifted, Natural, Wispy, Dramatic, Squirrel. Then create a fully customized cluster lash map for that style. Return ONLY valid JSON, no markdown, no explanation:
+{"eye_shape":"almond|round|hooded|monolid|upturned|downturned","recommended_style":"Doe-eye|Cat-eye|Fox/Lifted|Natural|Wispy|Dramatic|Squirrel","style_reasoning":"2 sentences explaining why this style suits their specific eye shape","curl":"B|C|CC|D","zones":{"inner":{"size":"S","length_mm":8,"note":"short tip"},"inner_mid":{"size":"M","length_mm":11,"note":"short tip"},"center":{"size":"XL","length_mm":13,"note":"short tip"},"outer_mid":{"size":"M","length_mm":11,"note":"short tip"},"outer":{"size":"S","length_mm":9,"note":"short tip"}},"key_tip":"one essential application tip for their specific eye shape and recommended style"}`}
+        ]}]
+      })
+    });
+    const d=await res.json();
+    const txt=d.content?.find(b=>b.type==='text')?.text||'';
+    results=JSON.parse(txt.replace(/```json|```/g,'').trim());
+    renderResults();
+    show('resultsScreen');
+  }catch(e){
+    show('uploadScreen');
+    const el=document.getElementById('errMsg');
+    el.textContent='Something went wrong — please try again.';
+    el.style.display='block';
+  }
+}
+
+function renderResults(){
+  const z=results.zones;
+  document.getElementById('styleBadge').textContent=results.recommended_style;
+  document.getElementById('eyeBadge').textContent=results.eye_shape+' eyes';
+  document.getElementById('styleDesc').textContent=results.style_reasoning;
+  document.getElementById('tipText').innerHTML='<strong>Application tip:</strong> '+results.key_tip;
+  document.getElementById('orderStyleName').textContent=results.recommended_style+' lash map';
+  document.getElementById('orderSpecs').textContent=
+    `${results.eye_shape} eyes · ${results.curl} curl · `+
+    `Inner ${z.inner?.length_mm}mm · Inner-mid ${z.inner_mid?.length_mm}mm · `+
+    `Center ${z.center?.length_mm}mm · Outer-mid ${z.outer_mid?.length_mm}mm · Outer ${z.outer?.length_mm}mm`;
+
+  const svg=document.getElementById('mapSvg');
+  svg.innerHTML=`
+    <path d="M20 98 Q85 58 170 56 Q255 58 320 98" fill="none" stroke="#0e0a0f" stroke-width="1.5" opacity="0.2"/>
+    <path d="M20 98 Q85 118 170 122 Q255 118 320 98" fill="none" stroke="#0e0a0f" stroke-width="1" opacity="0.1"/>
+    <circle cx="170" cy="88" r="22" fill="none" stroke="#0e0a0f" stroke-width="0.8" opacity="0.1"/>
+    <circle cx="170" cy="88" r="10" fill="#0e0a0f" opacity="0.05"/>
+    ${CLUSTERS.map(c=>{
+      const zn=z[c.z]; if(!zn) return '';
+      const px=mmToPx(zn.length_mm||10);
+      const dx=c.tx-c.x,dy=c.ty-c.y,len=Math.sqrt(dx*dx+dy*dy);
+      const atx=c.x+(dx/len)*px,aty=c.y+(dy/len)*px;
+      return `<line x1="${c.x}" y1="${c.y}" x2="${atx.toFixed(1)}" y2="${aty.toFixed(1)}" stroke="${ZC[c.z]}" stroke-width="${ZW[c.z]}" stroke-linecap="round"/>`;
+    }).join('')}
+    ${[{k:'inner',x0:20,x1:58},{k:'inner_mid',x0:58,x1:128},{k:'center',x0:128,x1:214},{k:'outer_mid',x0:214,x1:270},{k:'outer',x0:270,x1:320}].map(b=>{
+      const zn=z[b.k];const mid=(b.x0+b.x1)/2;
+      return `<path d="M${b.x0} 134 L${b.x0} 128 L${b.x1} 128 L${b.x1} 134" fill="none" stroke="${ZC[b.k]}" stroke-width="0.7"/>
+        <text x="${mid}" y="143" text-anchor="middle" font-size="8" fill="${ZC[b.k]}" font-family="DM Sans,sans-serif" font-weight="500">${zn?.length_mm}mm</text>
+        <text x="${mid}" y="154" text-anchor="middle" font-size="8" fill="${ZC[b.k]}" font-family="DM Sans,sans-serif" opacity=".8">${zn?.size}</text>`;
+    }).join('')}`;
+
+  document.getElementById('zonesContainer').innerHTML=
+    [['inner','Inner corner'],['inner_mid','Inner-mid'],['center','Center'],['outer_mid','Outer-mid'],['outer','Outer corner']]
+    .map(([k,lbl])=>{
+      const zn=z[k],isXL=k==='center';
+      const bc=isXL?'sz-xl':zn?.size==='M'?'sz-m':'sz-s';
+      return `<div class="zone-row">
+        <div><div class="zone-name" style="font-weight:${isXL?500:400}">${lbl}</div><div class="zone-note">${zn?.note||''}</div></div>
+        <div style="text-align:right;flex-shrink:0;padding-left:12px"><span class="sz ${bc}">${zn?.size}</span><div class="zone-mm">${zn?.length_mm}mm</div></div>
+      </div>`;
+    }).join('');
+
+  const seen=new Set(),items=[];
+  ['inner','inner_mid','center','outer_mid','outer'].forEach(k=>{
+    const zn=z[k];const key=`${zn?.size} clusters — ${zn?.length_mm}mm`;
+    if(!seen.has(key)){seen.add(key);items.push(key);}
+  });
+  document.getElementById('buyContainer').innerHTML=items.map(i=>`<div class="buy-row"><div class="chk">✓</div>${i}</div>`).join('');
+  document.getElementById('buyNote').textContent=`${results.curl} curl · 0.10–0.15mm thickness · faux mink or synthetic`;
+}
+
+function submitOrder(){
+  const name=document.getElementById('custName').value.trim();
+  const email=document.getElementById('custEmail').value.trim();
+  const phone=document.getElementById('custPhone').value.trim();
+  const pref=document.getElementById('custPref').value;
+  const errEl=document.getElementById('orderErr');
+  if(!name||!email||!phone||!pref){
+    errEl.textContent='Please fill in all fields before placing your order.';
+    errEl.style.display='block';return;
+  }
+  errEl.style.display='none';
+  const z=results.zones;
+  const subject=encodeURIComponent(`New Bygone Lashes Order — ${name}`);
+  const body=encodeURIComponent(
+`NEW ORDER — BYGONE LASHES
+==========================
+Customer: ${name}
+Email: ${email}
+Phone: ${phone}
+Preference: ${pref}
+
+LASH MAP
+--------
+Recommended style: ${results.recommended_style}
+Eye shape: ${results.eye_shape}
+Curl: ${results.curl}
+
+Zones:
+• Inner corner:  ${z.inner?.length_mm}mm (${z.inner?.size}) — ${z.inner?.note}
+• Inner-mid:     ${z.inner_mid?.length_mm}mm (${z.inner_mid?.size}) — ${z.inner_mid?.note}
+• Center:        ${z.center?.length_mm}mm (${z.center?.size}) — ${z.center?.note}
+• Outer-mid:     ${z.outer_mid?.length_mm}mm (${z.outer_mid?.size}) — ${z.outer_mid?.note}
+• Outer corner:  ${z.outer?.length_mm}mm (${z.outer?.size}) — ${z.outer?.note}
+
+Why this style: ${results.style_reasoning}
+Application tip: ${results.key_tip}
+
+Ordered via bygonelashes.co`);
+
+  window.location.href=`mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+  document.getElementById('confirmDetail').innerHTML=`
+    <div class="cc-row"><span class="cc-key">Style</span><span class="cc-val">${results.recommended_style}</span></div>
+    <div class="cc-row"><span class="cc-key">Name</span><span class="cc-val">${name}</span></div>
+    <div class="cc-row"><span class="cc-key">Email</span><span class="cc-val">${email}</span></div>
+    <div class="cc-row"><span class="cc-key">Phone</span><span class="cc-val">${phone}</span></div>
+    <div class="cc-row"><span class="cc-key">Preference</span><span class="cc-val">${pref}</span></div>`;
+  show('confirmScreen');
+}
+
+function saveTxt(){
+  if(!results) return;
+  const z=results.zones;
+  const b=new Blob([[
+    'BYGONE LASHES — MY CUSTOM LASH MAP','bygonelashes.co',
+    '====================================',
+    `Style: ${results.recommended_style}`,`Eye shape: ${results.eye_shape}`,`Curl: ${results.curl}`,'',
+    results.style_reasoning,'','ZONE GUIDE:',
+    `• Inner corner:  ${z.inner?.length_mm}mm (${z.inner?.size}) — ${z.inner?.note}`,
+    `• Inner-mid:     ${z.inner_mid?.length_mm}mm (${z.inner_mid?.size}) — ${z.inner_mid?.note}`,
+    `• Center:        ${z.center?.length_mm}mm (${z.center?.size}) — ${z.center?.note}`,
+    `• Outer-mid:     ${z.outer_mid?.length_mm}mm (${z.outer_mid?.size}) — ${z.outer_mid?.note}`,
+    `• Outer corner:  ${z.outer?.length_mm}mm (${z.outer?.size}) — ${z.outer?.note}`,'',
+    `TIP: ${results.key_tip}`,'','— bygonelashes.co'
+  ].join('\n')],{type:'text/plain'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download='bygonelashes-my-map.txt';a.click();
+}
+
+function shareApp(){
+  const url='https://bygonelashes.co';
+  if(navigator.share){navigator.share({title:'Bygone Lashes',text:'Get your perfect lash map — AI finds your best style!',url});}
+  else{navigator.clipboard?.writeText(url).then(()=>alert('bygonelashes.co copied!')).catch(()=>alert('Share: bygonelashes.co'));}
+}
+</script>
+</body>
+</html>
